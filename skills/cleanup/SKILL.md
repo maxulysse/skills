@@ -16,10 +16,11 @@ It prints:
 - **Branches** that are not protected, not the default branch and have no open PR:
   - `MERGED-OK`: every commit is in the merged PR head or in the base branch;
   - `MERGED-EXTRA(n)`: n commits are in neither;
+  - `UNKNOWN`: merged PR, but the check could not run (offline, missing base branch);
   - `CLOSED`;
   - `NO-PR`.
 - **tmp- folders**: worktree or clone, branch, count of uncommitted changes.
-- **Untracked test output**, with sizes.
+- **Untracked test output**, with sizes: `.nf-test`, `.nextflow`, and `work` or `results` next to a Nextflow run.
 - **Containers and caches**: `docker system df`, the nf-test and Singularity/Apptainer caches, and `~/.cache` entries over 1 GB.
 - **Running nextflow/nf-test** processes.
 
@@ -30,12 +31,12 @@ Report as: what can go (with sizes), what stays and why, and what needs a decisi
 - **`MERGED-OK` branch**: remove its worktree (`git worktree remove`), switch the checkout to the default branch if the branch is checked out, run `git pull --ff-only`, then `git branch -D`. If the remote branch still exists, delete it with `gh api -X DELETE repos/<owner>/<repo>/git/refs/heads/<branch>`, not `git push --delete`, so pre-push hooks do not run.
 - **tmp- folder**: delete it once its PR has merged and it has no uncommitted changes and no unpushed commits.
 - **Test output**: `rm -rf` the listed folders.
-- **Caches**: if nothing is running, run `docker system prune -a --volumes -f` and `rm -rf ~/.cache/nf-test/tests ~/.apptainer/cache ~/.cache/singularity/*`. Then report `df -h ~`.
+- **Caches**: if nothing is running, run `docker image prune -a -f && docker builder prune -f` (containers and volumes stay: they may hold data) and `rm -rf ~/.cache/nf-test/tests ~/.apptainer/cache ~/.cache/singularity/*`. Then report `df -h ~`.
 
 ## Never, without asking
 
 - `TEMPLATE`, `dev`, `main`, `master`, fork branches, or branches kept on purpose in memory.
-- `MERGED-EXTRA`, `CLOSED` and `NO-PR` branches, and folders with uncommitted changes.
+- `MERGED-EXTRA`, `UNKNOWN`, `CLOSED` and `NO-PR` branches, and folders with uncommitted changes.
 - Package caches, `node_modules`, `target/`, `.venv`, `miniconda3`: they cost rebuild time. List them only when the user asks for more space.
 
 ## After

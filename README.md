@@ -15,5 +15,6 @@ Link each skill into `~/.claude/skills`:
 
 ```bash
 git clone https://github.com/maxulysse/skills.git
+mkdir -p ~/.claude/skills
 for s in skills/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ```

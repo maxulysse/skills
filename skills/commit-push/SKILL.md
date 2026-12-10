@@ -5,7 +5,7 @@ description: Deslop, commit and push the current work. Use when the user says "c
 
 # Commit and push
 
-1. Load the `pr-workflow` skill. `git status` and `git diff` against the base. If on `main`, `master`, `dev` or `TEMPLATE`, create a branch first.
+1. Load the `pr-workflow` skill. `git status` and `git diff` against the base. If on `main`, `master`, `dev` or `TEMPLATE`, create a branch first, unless the user pushes this repo straight to `main`.
 2. Deslop the diff: remove comments a maintainer would not write, defensive checks or fallbacks the surrounding code does not use, needless casts or wrappers, and style that differs from the file.
 3. Stage only the files of this change. Commit with a Conventional Commits message: one subject line on what and why, body only if needed. End with the `Co-Authored-By:` line from the session's attribution guidance.
 4. If a hook fails, fix the cause or install the hook. Never use `--no-verify`.
