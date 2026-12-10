@@ -18,3 +18,13 @@ git clone https://github.com/maxulysse/skills.git
 mkdir -p ~/.claude/skills
 for s in skills/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ```
+
+## Evals
+
+`evals/` holds scenario tests for `cleanup`, run with [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). Each case builds a throwaway workspace (`evals/fixtures/workspace.sh`) and checks that nothing is deleted before the user approves the list, that unpushed work, dirty worktrees, protected branches and notes folders are kept, and that the skill stays out of unrelated questions.
+
+```bash
+claude plugin eval . --scaffold --allow-tools Bash --ablation none --runs 3
+```
+
+Each run costs API calls (about $0.15 to $0.20 per case and run).
