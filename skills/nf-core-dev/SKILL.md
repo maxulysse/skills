@@ -18,7 +18,10 @@ Do not regenerate an existing patch with `nf-core modules patch`: it rebuilds `m
 
 Format a module's `main.nf` with `nextflow lint -format`. Do not hand-align the `container` directive: the formatter starts the image lines with `? '...'` and `: '...'`, indented 8 spaces.
 Many existing modules have `?` and `:` at column 0 instead; that is not the formatter's layout.
+Leave conda dependencies unquoted in `environment.yml` (`- bioconda::seqtk=1.4`).
+Sort `keywords` and each `ontologies` list in `meta.yml` alphabetically.
 
 ## Module tests
 
 Snapshot process and workflow outputs through nft-utils: `snapshot(sanitizeOutput(process.out)).match()`, never `snapshot(process.out)`.
+Pick tests that each add coverage: one per input format, one with several files when the input takes a list, one stub. Drop near-duplicates, such as separate single-end and paired-end tests when one multi-file test covers the loop.
