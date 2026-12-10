@@ -8,9 +8,11 @@ description: Clean up ~/workspace and the machine - prune merged branches and th
 Survey first, then delete only what the user approves. Never delete anything the survey did not list.
 
 ## 1. Survey (read-only)
+
 Read any memory notes on branches kept on purpose first.
 Run `python3 -I ~/.claude/skills/cleanup/survey.py [workspace]` (default `~/workspace`) in the background (about 2 minutes: one `gh` call per branch).
 It prints:
+
 - **Branches** that are not protected, not the default branch and have no open PR:
   - `MERGED-OK`: every commit is in the merged PR head or in the base branch;
   - `MERGED-EXTRA(n)`: n commits are in neither;
@@ -24,15 +26,18 @@ It prints:
 Report as: what can go (with sizes), what stays and why, and what needs a decision. Give every PR as a full URL. Ask before deleting.
 
 ## 2. Delete
+
 - **`MERGED-OK` branch**: remove its worktree (`git worktree remove`), switch the checkout to the default branch if the branch is checked out, run `git pull --ff-only`, then `git branch -D`. If the remote branch still exists, delete it with `gh api -X DELETE repos/<owner>/<repo>/git/refs/heads/<branch>`, not `git push --delete`, so pre-push hooks do not run.
 - **tmp- folder**: delete it once its PR has merged and it has no uncommitted changes and no unpushed commits.
 - **Test output**: `rm -rf` the listed folders.
 - **Caches**: if nothing is running, run `docker system prune -a --volumes -f` and `rm -rf ~/.cache/nf-test/tests ~/.apptainer/cache ~/.cache/singularity/*`. Then report `df -h ~`.
 
 ## Never, without asking
+
 - `TEMPLATE`, `dev`, `main`, `master`, fork branches, or branches kept on purpose in memory.
 - `MERGED-EXTRA`, `CLOSED` and `NO-PR` branches, and folders with uncommitted changes.
 - Package caches, `node_modules`, `target/`, `.venv`, `miniconda3`: they cost rebuild time. List them only when the user asks for more space.
 
 ## After
+
 Record the date of the prune, and anything kept on purpose, in memory.
