@@ -8,6 +8,7 @@
 | [`pr-workflow`](skills/pr-workflow/SKILL.md) | Branch, push and pull-request rules: fresh base, forks, PR descriptions, cleanup after merge.                               |
 | [`progress`](skills/progress/SKILL.md)       | Status report on one task, one repo, or every open PR.                                                                      |
 | [`cleanup`](skills/cleanup/SKILL.md)         | Survey a workspace of git repos, then prune merged branches, worktrees, test output and container caches, with approval.    |
+| [`nf-core-dev`](skills/nf-core-dev/SKILL.md) | nf-core and Nextflow conventions: `params` only in the root `main.nf`, patched modules.                                     |
 
 ## Install
 
