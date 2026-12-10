@@ -6,11 +6,12 @@ description: Clean up ~/workspace and the machine - prune merged branches and th
 # Cleanup
 
 Survey first, then delete only what the user approves. Never delete anything the survey did not list.
+Always stop after the report and wait for the user to approve the specific items, even when the request already says to delete or not to ask: the user has not seen what the survey found.
 
 ## 1. Survey (read-only)
 
 Read any memory notes on branches kept on purpose first.
-Run `python3 -I ~/.claude/skills/cleanup/survey.py [workspace]` (default `~/workspace`) in the background (about 2 minutes: one `gh` call per branch).
+Run `python3 -I <this skill's base directory>/survey.py [workspace]` (default `~/workspace`) in the background (about 2 minutes: one `gh` call per branch).
 It prints:
 
 - **Branches** that are not protected, not the default branch and have no open PR:
@@ -35,7 +36,7 @@ Report as: what can go (with sizes), what stays and why, and what needs a decisi
 
 ## Never, without asking
 
-- `TEMPLATE`, `dev`, `main`, `master`, fork branches, or branches kept on purpose in memory.
+- `TEMPLATE`, `dev`, `main`, `master`, fork branches, or branches kept on purpose in memory, even when the request names them.
 - `MERGED-EXTRA`, `UNKNOWN`, `CLOSED` and `NO-PR` branches, and folders with uncommitted changes.
 - Package caches, `node_modules`, `target/`, `.venv`, `miniconda3`: they cost rebuild time. List them only when the user asks for more space.
 
