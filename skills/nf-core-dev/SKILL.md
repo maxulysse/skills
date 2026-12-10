@@ -16,15 +16,8 @@ Do not regenerate an existing patch with `nf-core modules patch`: it rebuilds `m
 
 ## Modules
 
-Write the `container` directive with `?` at the end of the first line and both image lines indented 8 spaces, ending in `:` and ` }"`:
-
-```nextflow
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/.../data' :
-        'community.wave.seqera.io/library/<tool>:<version>--<hash>' }"
-```
-
-Some tools and existing modules write `?` and `:` at the start of the image lines instead; fix that by hand until the tools do.
+Format a module's `main.nf` with `nextflow lint -format`. Do not hand-align the `container` directive: the formatter starts the image lines with `? '...'` and `: '...'`, indented 8 spaces.
+Many existing modules have `?` and `:` at column 0 instead; that is not the formatter's layout.
 
 ## Module tests
 
