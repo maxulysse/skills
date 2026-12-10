@@ -7,7 +7,7 @@ description: Branch, push and pull-request rules. Use before creating a branch, 
 
 ## Creating PRs
 
-Ask before creating a PR, every time, even if the work is finished or the base branch is ready.
+Ask before creating a PR, every time, even if the work is finished or the base branch is ready, unless the user just asked for one (e.g. `/commit-push pr`).
 Unless told otherwise, new work for an open PR goes on that PR, not on a new one.
 
 ## Fresh base
