@@ -9,6 +9,11 @@ description: nf-core and Nextflow code conventions. Use when writing or reviewin
 
 Only the root `main.nf` reads `params`. Subworkflows get every value through `take:` inputs.
 
+## Runtime warnings
+
+Warn once per run, naming the affected IDs: `filter` → `map { meta -> meta.id }` → `collect()` → `subscribe { ids -> log.warn("... ${ids.join(', ')}") }`.
+Never call `log.warn` inside `map`, or repeat `.ifEmpty { log.warn(...) }` per channel.
+
 ## Patched modules
 
 Do not run `nf-core modules lint` on a module with a local patch: its failures are expected.
@@ -35,3 +40,6 @@ Pick tests that each add coverage: one per input format, one with several files 
 
 Resolve a template sync PR by merging dev into its `nf-core-template-merge-X.Y.Z` branch and pushing straight to it.
 Never apply the template changes by hand, never close the bot PR, never open an intermediate PR into the merge branch.
+Only the nf-core bot commits to `TEMPLATE`, except during a manual `nf-core pipelines sync`.
+Prefer a merge commit for template PRs: it keeps `TEMPLATE` an ancestor of the default branch, so the next sync merges against a current base.
+If sync fails with "Workflow config variable `manifest.name` not found!" while `nextflow config -flat` shows it, delete the stale `~/.nextflow/nf-core/wf-config-cache-*.json`.
