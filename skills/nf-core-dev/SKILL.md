@@ -1,6 +1,6 @@
 ---
 name: nf-core-dev
-description: nf-core and Nextflow code conventions. Use when writing or reviewing Nextflow workflows, subworkflows, modules or their nf-test tests, or when linting or patching nf-core modules.
+description: nf-core and Nextflow code conventions. Use when writing or reviewing Nextflow workflows, subworkflows, modules or their nf-test tests, when linting or patching nf-core modules, building module containers, or resolving template sync PRs.
 ---
 
 # nf-core development
@@ -21,7 +21,17 @@ Many existing modules have `?` and `:` at column 0 instead; that is not the form
 Leave conda dependencies unquoted in `environment.yml` (`- bioconda::seqtk=1.4`).
 Sort `keywords` and each `ontologies` list in `meta.yml` alphabetically.
 
+## Module containers
+
+Build module containers with `nf-core modules containers create <module>`, never the plain `wave` CLI.
+It uses the nf-core Wave template (Ubuntu base with `tar`, `procps`, `gzip`), builds amd64 and arm64, and writes the `containers:` block and conda lock files.
+
 ## Module tests
 
 Snapshot process and workflow outputs through nft-utils: `snapshot(sanitizeOutput(process.out)).match()`, never `snapshot(process.out)`.
 Pick tests that each add coverage: one per input format, one with several files when the input takes a list, one stub. Drop near-duplicates, such as separate single-end and paired-end tests when one multi-file test covers the loop.
+
+## Template sync PRs
+
+Resolve a template sync PR by merging dev into its `nf-core-template-merge-X.Y.Z` branch and pushing straight to it.
+Never apply the template changes by hand, never close the bot PR, never open an intermediate PR into the merge branch.
