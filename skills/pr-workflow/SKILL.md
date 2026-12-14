@@ -9,6 +9,7 @@ description: Branch, push and pull-request rules. Use before creating a branch, 
 
 Ask before creating a PR, every time, even if the work is finished or the base branch is ready, unless the user just asked for one (e.g. `/commit-push pr`).
 Unless told otherwise, new work for an open PR goes on that PR, not on a new one.
+A PR that builds on another open PR branches from it but targets the default branch (`gh pr create --base <default>`), never the parent's branch: if the parent merges first, GitHub may not retarget in time and the child lands on the dead branch. Its description says to merge the parent first.
 
 ## Fresh base
 

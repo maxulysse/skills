@@ -37,6 +37,7 @@ Report as: what can go (with sizes), what stays and why, and what needs a decisi
 ## Never, without asking
 
 - `TEMPLATE`, `dev`, `main`, `master`, fork branches, or branches kept on purpose in memory, even when the request names them.
+- A repo with both `main` and `master`: flag it; `main` is the one to keep.
 - `MERGED-EXTRA`, `UNKNOWN`, `CLOSED` and `NO-PR` branches, and folders with uncommitted changes.
 - Package caches, `node_modules`, `target/`, `.venv`, `miniconda3`: they cost rebuild time. List them only when the user asks for more space.
 
