@@ -28,6 +28,9 @@ Never delete a fork or its branches without asking.
 
 Before pushing to an existing PR branch, check the PR is still open (`gh pr view <n> --json state`).
 If it is merged or closed, do not push there: branch from the updated base and open a new PR.
+After pushing a code change, update the PR description to match the new diff.
+If CI never starts, push an empty commit (`git commit --allow-empty -m "Trigger CI"`); do not close and reopen the PR.
+When a change is split out of a PR because its CI fails, the new PR also fixes that failure.
 
 ## PR descriptions
 
