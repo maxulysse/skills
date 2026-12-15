@@ -19,17 +19,23 @@ def folders(projects):
 
 
 def index_problems(mem):
-    """Index lines without a file, files without an index line, and [[links]] to no memory."""
-    names = {f.name for f in mem.glob("*.md")} - {"MEMORY.md"}
-    index = mem / "MEMORY.md"
-    listed = set(re.findall(r"\]\(([^)/]+\.md)\)", index.read_text())) if index.exists() else set()
-    out = [f"index line without a file: {n}" for n in sorted(listed - names)]
+    """Index lines without a file, files without an index line, dead pointers to other folders, [[links]] to no memory."""
+    texts = {f.name: f.read_text() for f in mem.glob("*.md")}
+    names, listed, out = set(texts) - {"MEMORY.md"}, set(), []
+    for target in re.findall(r"\]\(([^)\s]+\.md)\)", texts.get("MEMORY.md", "")):
+        p = Path(os.path.normpath(mem / Path(target).expanduser()))
+        if p.parent == mem:
+            listed.add(p.name)
+        elif "://" not in target and not p.exists():
+            out.append(f"dead pointer to another folder: {target}")
+    out += [f"index line without a file: {n}" for n in sorted(listed - names)]
     out += [f"file not in the index: {n}" for n in sorted(names - listed)]
-    for f in sorted(mem.glob("*.md")):
-        prose = re.sub(r"`[^`\n]*`", "", f.read_text())  # `[[project]]` in code is not a link
-        for link in sorted(set(re.findall(r"\[\[([\w-]+)\]\]", prose))):
-            if link + ".md" not in names:
-                out.append(f"broken link in {f.name}: {link}")
+    # a link names a memory by its file name or its frontmatter `name:`
+    known = {Path(n).stem for n in names} | set(re.findall(r"^name: *[\"']?([\w-]+)", "\n".join(texts.values()), re.M))
+    for name, text in sorted(texts.items()):
+        prose = re.sub(r"^```.*?^```|`[^`\n]*`", "", text, flags=re.M | re.S)  # TOML `[[project]]` is not a link
+        for link in sorted(set(re.findall(r"\[\[([\w-]+)\]\]", prose)) - known):
+            out.append(f"link to no memory in {name}: {link}")
     return out
 
 
@@ -59,11 +65,25 @@ def state(ref):
     return f"MERGED {merged[:10]}" if merged else d["state"].upper()
 
 
+def tree(folder, parents=()):
+    """Every file below folder, through symlinks. Stops on anything that cannot be copied instead of skipping it."""
+    real = folder.resolve()
+    if real in parents:
+        sys.exit(f"Backup FAILED: symlink loop at {folder}")
+    for p in sorted(folder.iterdir()):
+        if p.is_dir():
+            yield from tree(p, (*parents, real))
+        elif p.is_file():
+            yield p
+        else:
+            sys.exit(f"Backup FAILED: broken link or special file {p}")
+
+
 def backup(projects, dest):
-    """Copy, then compare file by file: a copy that silently missed files must not pass."""
+    """Copy every file of every memory folder, then compare them one by one."""
     dest.mkdir(parents=True)  # fails if it exists: never overwrite a backup
     pairs = [(f, dest / "projects" / f.relative_to(projects))
-             for m in folders(projects) for f in sorted(m.rglob("*")) if f.is_file()]
+             for m in sorted(projects.glob("*/memory")) for f in tree(m)]
     if (CONFIG / "CLAUDE.md").exists():
         pairs.append((CONFIG / "CLAUDE.md", dest / "CLAUDE.md"))
     for src, dst in pairs:
@@ -81,7 +101,7 @@ def survey(projects, workspace):
     label = lambda f: f"{f.parent.parent.name}/{f.name}"
     print(f"{len(files)} memories in {len(mems)} folders, {sum(f.stat().st_size for f in files) // 1024} KB")
 
-    print(f"\n# Sessions started per folder, last {DAYS} days (a session loads only its own folder's memories)")
+    print(f"\n# Sessions per start folder, last {DAYS} days (worktrees and subfolders of a repo load that repo's memories)")
     count = {p.name: sum(now - s.stat().st_mtime < DAYS * 86400 for s in p.glob("*.jsonl"))
              for p in projects.iterdir() if p.is_dir()}
     for name, n in sorted(count.items(), key=lambda x: -x[1]):
