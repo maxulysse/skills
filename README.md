@@ -2,14 +2,14 @@
 
 [Claude Code](https://claude.com/claude-code) skills I use every day.
 
-| Skill                                        | What it does                                                                                                                                    |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`commit-push`](skills/commit-push/SKILL.md) | Deslop the diff, commit with a Conventional Commits message, push; `pr` also opens a PR. Changelog and version conventions.                     |
-| [`pr-workflow`](skills/pr-workflow/SKILL.md) | Branch, push and pull-request rules: fresh base, forks, PR descriptions, cleanup after merge.                                                   |
-| [`progress`](skills/progress/SKILL.md)       | Status report on one task, one repo, or every open PR.                                                                                          |
-| [`cleanup`](skills/cleanup/SKILL.md)         | Survey a workspace of git repos, then prune merged branches, worktrees, test output and container caches, with approval.                        |
-| [`nf-core-dev`](skills/nf-core-dev/SKILL.md) | nf-core and Nextflow conventions: `params` only in the root `main.nf`, patched modules, module layout, containers and tests, template sync PRs. |
-| [`nftest`](skills/nftest/SKILL.md)           | Run nf-test the way CI does: agent-mode variables unset, Docker profile, stop at the first failure, targeted snapshot updates.                  |
+| Skill                                        | What it does                                                                                                                                                         |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`commit-push`](skills/commit-push/SKILL.md) | Deslop the diff, commit with a Conventional Commits message, push; `pr` also opens a PR. Changelog and version conventions.                                          |
+| [`pr-workflow`](skills/pr-workflow/SKILL.md) | Branch, push and pull-request rules: fresh base, forks, PR descriptions, cleanup after merge.                                                                        |
+| [`progress`](skills/progress/SKILL.md)       | Status report on one task, one repo, or every open PR.                                                                                                               |
+| [`cleanup`](skills/cleanup/SKILL.md)         | Survey a workspace of git repos, then prune merged branches, worktrees, test output and container caches, with approval.                                             |
+| [`nf-core-dev`](skills/nf-core-dev/SKILL.md) | nf-core and Nextflow conventions: `params` only in the root `main.nf`, no `ext.when` gates, patched modules, module layout, containers and tests, template sync PRs. |
+| [`nftest`](skills/nftest/SKILL.md)           | Run nf-test the way CI does: agent-mode variables unset, Docker profile, stop at the first failure, targeted snapshot updates.                                       |
 
 ## Install
 

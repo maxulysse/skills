@@ -8,6 +8,7 @@ description: nf-core and Nextflow code conventions. Use when writing or reviewin
 ## Params
 
 Only the root `main.nf` reads `params`. Subworkflows get every value through `take:` inputs.
+Never gate a process with `ext.when` in config (`ext.when = { !params.bwa }`): decide in the workflow whether it runs, from its inputs.
 
 ## Runtime warnings
 
