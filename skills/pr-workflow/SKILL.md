@@ -9,10 +9,11 @@ description: Branch, push and pull-request rules. Use before creating a branch, 
 
 Ask before creating a PR, every time, even if the work is finished or the base branch is ready, unless the user just asked for one (e.g. `/commit-push pr`).
 Unless told otherwise, new work for an open PR goes on that PR, not on a new one.
-A PR that builds on another open PR branches from it but targets the default branch (`gh pr create --base <default>`), never the parent's branch: if the parent merges first, GitHub may not retarget in time and the child lands on the dead branch. Its description says to merge the parent first.
+A PR that builds on another open PR branches from it but targets the base (`gh pr create --base <base>`), never the parent's branch: if the parent merges first, GitHub may not retarget in time and the child lands on the dead branch. Its description says to merge the parent first.
 
 ## Fresh base
 
+The base is `dev` when the repo has one (nf-core layout: `main` is for releases), even if GitHub's default branch is `main`. Read current code from `<upstream>/dev`.
 Start every new branch from the freshly fetched upstream base (`git fetch <upstream> <base>`, then branch from `<upstream>/<base>`), never from a stale local copy.
 Before adding commits to an existing branch that is behind its base, merge the updated base in first (merge, not rebase, so no force-push).
 In shallow clones with no merge base, deepen the history first (`git fetch --shallow-since=<date>`).
