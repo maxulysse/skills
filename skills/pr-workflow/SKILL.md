@@ -26,11 +26,18 @@ Never delete a fork or its branches without asking.
 
 ## Pushing to PR branches
 
-Before pushing to an existing PR branch, check the PR is still open (`gh pr view <n> --json state`).
-If it is merged or closed, do not push there: branch from the updated base and open a new PR.
+Never push to the branch of a merged or closed PR, nor edit its title or description.
+Printing the state is not a check: make every push and every `gh pr edit` depend on it, right before it runs, as the user may merge at any time: `[ "$(gh pr view <n> --json state -q .state)" = OPEN ] && git push`.
+If the PR is no longer open, stop and tell the user: the change then needs a new branch from the updated base, and a new PR.
 After pushing a code change, update the PR description to match the new diff.
 If CI never starts, push an empty commit (`git commit --allow-empty -m "Trigger CI"`); do not close and reopen the PR.
 When a change is split out of a PR because its CI fails, the new PR also fixes that failure.
+
+## Pending changes
+
+When a change the user asked for is not on the PR yet (uncommitted, unpushed, still being tested, or held back), say so first and in bold, naming the PR and the change.
+When the user says they verified, approved or will merge a PR with such a change pending, warn them before anything else, and do not add the verified line until it is pushed and they verified it.
+Never drop or replace a change the user decided on: if a test goes against it, show the result and ask.
 
 ## PR descriptions
 
