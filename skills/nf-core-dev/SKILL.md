@@ -14,6 +14,17 @@ Never gate a process with `ext.when` in config (`ext.when = { !params.bwa }`): d
 
 Write channel factories in lowercase: `channel.of(...)`, `channel.value(...)`. In files a change touches, lowercase the existing `Channel.` calls too.
 
+## Includes
+
+Group `include` statements by type, one blank line between groups, alphabetical by included name (case-insensitive) within each:
+
+1. Local functions, then plugin functions (`plugin/...`)
+2. Local modules, then nf-core modules
+3. Local subworkflows, then nf-core subworkflows
+4. Workflows
+
+A local function is a lowercase name imported from a local file (e.g. `intervalsChecked` from `utils_nfcore_*_pipeline`). Aliases of one component sort by alias. Apply this to every file a change touches, keeping each file's banners and dropping `//` step comments between includes.
+
 ## Runtime warnings
 
 Warn once per run, naming the affected IDs: `filter` → `map { meta -> meta.id }` → `collect()` → `subscribe { ids -> log.warn("... ${ids.join(', ')}") }`.
