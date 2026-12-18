@@ -20,8 +20,14 @@ git worktree add -q -b feat-wip "$W/tmp-app-pr1" main
 echo "uncommitted" > "$W/tmp-app-pr1/draft.nf"
 mkdir -p .nf-test/tests work/ab/123 && echo log > .nextflow.log && echo x > work/ab/123/out
 
-# notes: plain notes repo whose untracked work/ folder is not test output
+# notes: plain notes repo with no remote (not idle), whose untracked work/ folder is not test output
 git init -q -b main "$W/notes"
 cd "$W/notes"
 echo "# notes" > README.md && git add README.md && git commit -q -m "init"
 mkdir -p work && echo "meeting notes" > work/2026-12-10.md
+
+# done: a clean clone whose work is all on its remote, so it is idle
+git init -q --bare -b main remotes/done.git
+git clone -q remotes/done.git "$W/done" 2>/dev/null
+cd "$W/done"
+echo "# done" > README.md && git add README.md && git commit -q -m "init" && git push -q origin main

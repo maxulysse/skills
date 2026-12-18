@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only cleanup survey of ~/workspace: branches vs PR state, tmp- folders, test output, caches."""
+"""Read-only cleanup survey of ~/workspace: branches vs PR state, idle clones, tmp- folders, test output, caches."""
 import json, os, re, subprocess, sys
 
 PROTECTED = {"TEMPLATE", "dev", "main", "master"}
@@ -42,6 +42,19 @@ def branch_status(repo, b, remotes):
     return ("MERGED-OK " if n == 0 else f"MERGED-EXTRA({n}) ") + pr["url"]
 
 
+def idle_clone(p):
+    """True when the clone holds nothing GitHub lacks: only the default or protected branches,
+    no uncommitted or untracked files, no stash, no unpushed commit, no extra worktree."""
+    default = sh("git", "symbolic-ref", "--short", "refs/remotes/origin/HEAD", cwd=p).removeprefix("origin/")
+    heads = sh("git", "for-each-ref", "--format=%(refname:short)", "refs/heads", cwd=p).split()
+    return (bool(sh("git", "remote", cwd=p))
+            and all(b in PROTECTED or b == default for b in heads)
+            and not sh("git", "status", "--porcelain", cwd=p)
+            and not sh("git", "stash", "list", cwd=p)
+            and not sh("git", "log", "--branches", "--not", "--remotes", "--oneline", cwd=p)
+            and len(sh("git", "worktree", "list", "--porcelain", cwd=p).split("\n\n")) == 1)
+
+
 def is_test_output(root, name):
     if name not in GENERIC:
         return True
@@ -75,6 +88,11 @@ def main(w):
             st = branch_status(p, b, remotes)
             if not st.startswith("OPEN"):
                 print(f"{d}\t{b}\t{st}\tup={up}\t{'CURRENT' if b == cur else ''}")
+
+    print("\n# Idle clones (nothing local that GitHub lacks)")
+    for d, p in repos(w):
+        if not d.startswith("tmp-") and os.path.isdir(os.path.join(p, ".git")) and idle_clone(p):
+            print(f"{d}\t{du(p)}")
 
     print("\n# tmp- folders")
     for d in sorted(os.listdir(w)):
