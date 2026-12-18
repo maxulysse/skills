@@ -23,7 +23,7 @@ Group `include` statements by type, one blank line between groups, alphabetical 
 3. Local subworkflows, then nf-core subworkflows
 4. Workflows
 
-A local function is a lowercase name imported from a local file (e.g. `intervalsChecked` from `utils_nfcore_*_pipeline`). Aliases of one component sort by alias. Apply this to every file a change touches, keeping each file's banners and dropping `//` step comments between includes.
+A local function is a lowercase name imported from a local file (e.g. `intervalsChecked` from `utils_nfcore_*_pipeline`). Aliases of one component sort by alias. Drop the trailing `/main` from include paths (`from '../modules/nf-core/fastqc'`): Nextflow loads the folder's `main.nf`. Apply this to every file a change touches, keeping each file's banners and dropping `//` step comments between includes.
 
 ## Runtime warnings
 
